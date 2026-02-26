@@ -1,0 +1,65 @@
+{
+  "kind": "coverage_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-26T16:42:24.832Z",
+  "sources": {
+    "buildRequest": true,
+    "implementationPlan": true
+  },
+  "requirements": {
+    "total": 2,
+    "implemented": 1,
+    "items": [
+      {
+        "id": "REQ-10",
+        "summary": "Extend the backend to include a persistent customer database. Each customer record must store: a unique ID (auto-generated), customer name, WhatsApp number, and a list of bill IDs associated with that customer. Provide the following API functions: addCustomer(name, whatsappNumber) → Customer, getCustomers() → [Customer], getCustomer(id) → ?Customer, deleteCustomer(id) → Bool, and getCustomerBills(customerId) → [Bill].",
+        "status": "unknown",
+        "plannedFiles": [],
+        "matchedFiles": []
+      },
+      {
+        "id": "REQ-11",
+        "summary": "Add a Customers tab to the frontend. It must display a searchable list of all customers fetched from the backend. Each customer card shows: customer name, WhatsApp number (partially masked, e.g. +1234***7890), and the total number of bills on record. Tapping a customer card expands it to show the list of past bills with their date and grand total. A delete button per customer allows removing the record after a confirmation prompt.",
+        "status": "implemented",
+        "plannedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/CustomersTab.tsx",
+          "frontend/src/components/CustomerCard.tsx",
+          "frontend/src/utils/phoneUtils.ts",
+          "frontend/src/App.tsx"
+        ],
+        "matchedFiles": [
+          "frontend/src/hooks/useQueries.ts",
+          "frontend/src/components/CustomersTab.tsx",
+          "frontend/src/components/CustomerCard.tsx",
+          "frontend/src/utils/phoneUtils.ts",
+          "frontend/src/App.tsx"
+        ]
+      }
+    ]
+  },
+  "changedFiles": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "build-request.json",
+    "build-template/README.md",
+    "feature_evidence.json",
+    "frontend-file-summaries.txt",
+    "frontend-implementation-plan.json",
+    "frontend/src/App.tsx",
+    "frontend/src/backend.d.ts",
+    "frontend/src/backend.ts",
+    "frontend/src/components/BillSummary.tsx",
+    "frontend/src/components/BillView.tsx",
+    "frontend/src/components/CustomerCard.tsx",
+    "frontend/src/components/CustomersTab.tsx",
+    "frontend/src/declarations/backend.did.d.ts",
+    "frontend/src/declarations/backend.did.js",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/utils/phoneUtils.ts",
+    "project_state.json",
+    "scratch/component-selection.json",
+    "spec.md",
+    "spec_vs_diff_report.json"
+  ]
+}

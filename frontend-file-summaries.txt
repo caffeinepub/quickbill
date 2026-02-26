@@ -1,0 +1,16 @@
+{
+  "frontend/src/index.css": "Global stylesheet with a warm professional OKLCH color system — deep teal primary, warm off-white background, amber accent — plus Inter/Plus Jakarta Sans font imports and mobile tap-target utilities.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with custom font families (Inter, Plus Jakarta Sans), card shadow tokens, extra border-radius values, and a fade-in animation for smooth UI transitions.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including products, customers (useCustomers, useCustomer, useAddCustomer, useDeleteCustomer, useCustomerBills), and bills (useCreateBill now takes customerId, useGetBill, useGetAllBills).",
+  "frontend/src/hooks/useWhatsAppShare.ts": "Custom hook that generates and opens a WhatsApp wa.me deep link with a pre-filled, itemized bill message including customer name, line items, total, and a shareable bill URL.",
+  "frontend/src/components/CustomerInfoForm.tsx": "Controlled form component for customer name and WhatsApp number inputs with inline validation, icon decorations, and format hints.",
+  "frontend/src/components/ProductManager.tsx": "Product catalog management panel with an add-product form (name + price with validation) and a deletable list of existing products fetched from the backend.",
+  "frontend/src/components/ProductList.tsx": "Interactive product selection list with quantity steppers (increment/decrement/direct input), visual highlight for selected items, and loading/empty states.",
+  "frontend/src/components/BillSummary.tsx": "Bill summary panel that now finds or creates a customer by WhatsApp number before creating a bill with the new customerId-based API, with loading and success feedback.",
+  "frontend/src/components/BillView.tsx": "Read-only bill receipt view that fetches the bill and its associated customer separately (since bills now store customerId), displaying masked phone and formatted timestamp via shared utilities.",
+  "frontend/src/components/Layout.tsx": "App shell with sticky header (logo + title), responsive max-width container, and footer with dynamic year and caffeine.ai attribution link.",
+  "frontend/src/App.tsx": "Main app component with a three-tab layout (Create Bill, Customers, Manage Products), adding the new CustomersTab alongside the existing billing and product management tabs.",
+  "frontend/src/utils/phoneUtils.ts": "Utility functions for phone number masking (showing first 4 and last 4 digits) and nanosecond timestamp formatting.",
+  "frontend/src/components/CustomerCard.tsx": "Expandable customer card showing name, masked phone, bill count badge, and a collapsible bill history list fetched on demand, with a delete confirmation dialog.",
+  "frontend/src/components/CustomersTab.tsx": "Customer database tab with real-time search filtering by name or phone, loading/error/empty states, and a list of CustomerCard components."
+}

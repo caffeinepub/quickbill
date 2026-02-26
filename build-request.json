@@ -1,0 +1,69 @@
+{
+  "kind": "build_request",
+  "title": "Customer Database — Store and Manage Customer Records",
+  "projectName": "QuickBill",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "text": "Extend the backend to include a persistent customer database. Each customer record must store: a unique ID (auto-generated), customer name, WhatsApp number, and a list of bill IDs associated with that customer. Provide the following API functions: addCustomer(name, whatsappNumber) → Customer, getCustomers() → [Customer], getCustomer(id) → ?Customer, deleteCustomer(id) → Bool, and getCustomerBills(customerId) → [Bill].",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "custome data base"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A stable persistent map stores customer records across canister upgrades.",
+        "addCustomer creates a new record with a unique ID, name, and WhatsApp number and returns it.",
+        "getCustomers returns all stored customer records.",
+        "getCustomer returns the matching record or null if not found.",
+        "deleteCustomer removes the record and returns true, or returns false if ID not found.",
+        "getCustomerBills returns all bills linked to the given customer ID.",
+        "When a new bill is created (createBill), if a matching WhatsApp number exists in the customer database, the bill ID is appended to that customer's bill history."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Add a Customers tab to the frontend. It must display a searchable list of all customers fetched from the backend. Each customer card shows: customer name, WhatsApp number (partially masked, e.g. +1234***7890), and the total number of bills on record. Tapping a customer card expands it to show the list of past bills with their date and grand total. A delete button per customer allows removing the record after a confirmation prompt.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-last"
+        ],
+        "quotes": [
+          "custome data base"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A 'Customers' tab is visible in the main navigation alongside the existing tabs.",
+        "The tab fetches and lists all customers from the backend using React Query.",
+        "A search input filters the customer list by name or WhatsApp number in real time.",
+        "Each customer card shows name, masked WhatsApp number, and bill count.",
+        "Expanding a customer card shows a list of their past bills with date and grand total.",
+        "A delete button on each card triggers a confirmation prompt before calling deleteCustomer.",
+        "After deletion the list re-fetches and the removed customer is no longer shown.",
+        "The layout is fully usable on a 375px wide mobile screen and matches the existing app theme."
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must remain in the single actor file backend/main.mo.",
+    "Do not modify any file listed under frontend.immutablePaths.",
+    "Existing bill and product data models must not be broken or removed.",
+    "A migration.mo must be provided to preserve existing stable state during the upgrade."
+  ],
+  "nonGoals": [
+    "No authentication or login required to view the customer database.",
+    "No email or SMS notifications to customers.",
+    "No external CRM integrations.",
+    "No duplicate-detection or merging of customer records."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

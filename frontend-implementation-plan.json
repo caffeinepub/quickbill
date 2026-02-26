@@ -1,0 +1,48 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Customer Database — Store and Manage Customer Records",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "summary": "Add a Customers tab to display, search, and manage customer records with their bill history",
+      "acceptanceCriteria": [
+        "A 'Customers' tab is visible in the main navigation alongside the existing tabs.",
+        "The tab fetches and lists all customers from the backend using React Query.",
+        "A search input filters the customer list by name or WhatsApp number in real time.",
+        "Each customer card shows name, masked WhatsApp number, and bill count.",
+        "Expanding a customer card shows a list of their past bills with date and grand total.",
+        "A delete button on each card triggers a confirmation prompt before calling deleteCustomer.",
+        "After deletion the list re-fetches and the removed customer is no longer shown.",
+        "The layout is fully usable on a 375px wide mobile screen and matches the existing app theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add React Query hooks for customer operations: useCustomers to fetch all customers via getCustomers(), useCustomer to fetch a single customer by ID via getCustomer(id), useCustomerBills to fetch bills for a customer via getCustomerBills(customerId), and useDeleteCustomer mutation to remove a customer via deleteCustomer(id). All hooks should use the backend actor from useActor and follow the existing query pattern with proper invalidation after mutations."
+        },
+        {
+          "path": "frontend/src/components/CustomersTab.tsx",
+          "operation": "create",
+          "description": "Create the main Customers tab component that fetches all customers using useCustomers hook, displays a search input for filtering by name or WhatsApp number, and renders a list of CustomerCard components. Include loading and error states consistent with existing components. The search filter should work in real-time on the client side."
+        },
+        {
+          "path": "frontend/src/components/CustomerCard.tsx",
+          "operation": "create",
+          "description": "Create an expandable customer card component that displays customer name, masked WhatsApp number (format: +1234***7890 showing first 4 and last 4 digits), and bill count. When expanded, fetch and display the customer's bill history using useCustomerBills hook, showing bill date (formatted timestamp) and grand total for each bill. Include a delete button that opens a confirmation dialog before calling the useDeleteCustomer mutation. Use shadcn/ui Card, Button, and AlertDialog components for consistent styling."
+        },
+        {
+          "path": "frontend/src/utils/phoneUtils.ts",
+          "operation": "create",
+          "description": "Create utility functions for phone number handling: maskWhatsAppNumber to format a WhatsApp number with middle digits masked (e.g., +1234***7890), showing the first 4 and last 4 digits. Handle edge cases for numbers shorter than 8 digits gracefully."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a new 'Customers' tab to the existing tabbed interface. Import and render the CustomersTab component when the Customers tab is active. Ensure the tab is positioned appropriately in the navigation alongside existing tabs (Products, Billing, etc.) and follows the existing tab switching logic and styling patterns."
+        }
+      ]
+    }
+  ]
+}

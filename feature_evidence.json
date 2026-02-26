@@ -1,0 +1,27 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-a-customers-tab-to-the-frontend-it-must-display-a-searchable-list-of-all-customers-fetched-from-the-backend-each-customer-card-shows-customer-name-whatsapp-number-partially-masked-e-g-1234-7890-and-the-total-number-of-bills-on-record-tapping-a-customer-card-expands-it-to-show-the-list-of-past-bills-with-their-date-and-grand-total-a-delete-button-per-customer-allows-removing-the-record-after-a-confirmation-prompt",
+      "featureTitle": "Add a Customers tab to the frontend. It must display a searchable list of all customers fetched from the backend. Each customer card shows: customer name, WhatsApp number (partially masked, e.g. +1234***7890), and the total number of bills on record. Tapping a customer card expands it to show the list of past bills with their date and grand total. A delete button per customer allows removing the record after a confirmation prompt.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CustomerCard.tsx",
+        "frontend/src/components/CustomersTab.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/utils/phoneUtils.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

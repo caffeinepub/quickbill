@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "A simple mobile-friendly business web app for billing and WhatsApp integration. Includes customer info form, product list with prices, a bill generator with total calculation, and a 'Send Bill' button that opens WhatsApp with a pre-filled message and bill link.",
+  "architectural_notes": [
+    "WhatsApp integration via wa.me deep link with pre-filled message and bill reference",
+    "Mobile-first responsive design"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-build-a-customer-info-form-on-the-frontend-with-fields-for-customer-name-and-whatsapp-number-both-fields-are-required-before-a-bill-can-be-generated-validate-the-whatsapp-number-field-to-accept-only-digits-international-format-allowed",
+      "title": "Build a Customer Info form on the frontend with fields for 'Customer Name' and 'WhatsApp Number'. Both fields are required before a bill can be generated. Validate the WhatsApp Number field to accept only digits (international format allowed).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-product-list-ui-that-displays-all-products-fetched-from-the-backend-each-product-row-shows-its-name-and-price-users-can-add-a-product-to-the-current-bill-by-specifying-a-quantity-a-product-manager-panel-allows-adding-new-products-name-price-and-deleting-existing-ones",
+      "title": "Build a Product List UI that displays all products fetched from the backend. Each product row shows its name and price. Users can add a product to the current bill by specifying a quantity. A product manager panel allows adding new products (name + price) and deleting existing ones.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-bill-summary-generator-panel-that-dynamically-displays-the-selected-line-items-product-name-quantity-unit-price-line-total-a-subtotal-row-per-item-and-a-grand-total-the-grand-total-updates-in-real-time-as-the-user-changes-product-quantities",
+      "title": "Build a Bill Summary / Generator panel that dynamically displays the selected line items (product name, quantity, unit price, line total), a subtotal row per item, and a grand total. The grand total updates in real time as the user changes product quantities.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-send-bill-button-that-after-the-bill-is-saved-opens-whatsapp-web-wa-me-with-a-pre-filled-message-the-message-must-include-the-customer-name-an-itemized-bill-summary-the-grand-total-and-a-link-to-view-the-bill-e-g-the-app-url-with-the-bill-id-as-a-query-parameter-the-whatsapp-link-must-use-the-customer-s-whatsapp-number",
+      "title": "Implement a 'Send Bill' button that, after the bill is saved, opens WhatsApp Web (wa.me) with a pre-filled message. The message must include the customer name, an itemized bill summary, the grand total, and a link to view the bill (e.g., the app URL with the bill ID as a query parameter). The WhatsApp link must use the customer's WhatsApp number.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-read-only-bill-view-page-state-that-renders-when-a-bill-id-query-parameter-is-present-in-the-url-e-g-bill-id-it-must-fetch-the-bill-from-the-backend-and-display-customer-name-whatsapp-number-partially-masked-all-line-items-grand-total-and-bill-date",
+      "title": "Create a read-only Bill View page/state that renders when a bill ID query parameter is present in the URL (e.g., /?bill=<id>). It must fetch the bill from the backend and display: customer name, WhatsApp number (partially masked), all line items, grand total, and bill date.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-clean-mobile-first-visual-theme-for-the-app-use-a-warm-professional-color-palette-e-g-deep-teal-or-forest-green-accents-with-neutral-off-white-backgrounds-with-clear-typography-generous-spacing-card-based-layout-and-tactile-button-styles-the-layout-must-be-responsive-and-fully-usable-on-a-375px-wide-mobile-screen-apply-the-theme-consistently-across-all-views",
+      "title": "Design a clean, mobile-first visual theme for the app. Use a warm, professional color palette (e.g., deep teal or forest green accents with neutral off-white backgrounds) with clear typography, generous spacing, card-based layout, and tactile button styles. The layout must be responsive and fully usable on a 375px wide mobile screen. Apply the theme consistently across all views.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-use-a-business-logo-mark-image-as-the-app-header-icon",
+      "title": "Generate and use a business logo mark image as the app header icon.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-customers-tab-to-the-frontend-it-must-display-a-searchable-list-of-all-customers-fetched-from-the-backend-each-customer-card-shows-customer-name-whatsapp-number-partially-masked-e-g-1234-7890-and-the-total-number-of-bills-on-record-tapping-a-customer-card-expands-it-to-show-the-list-of-past-bills-with-their-date-and-grand-total-a-delete-button-per-customer-allows-removing-the-record-after-a-confirmation-prompt",
+      "title": "Add a Customers tab to the frontend. It must display a searchable list of all customers fetched from the backend. Each customer card shows: customer name, WhatsApp number (partially masked, e.g. +1234***7890), and the total number of bills on record. Tapping a customer card expands it to show the list of past bills with their date and grand total. A delete button per customer allows removing the record after a confirmation prompt.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Form to add Customer Name and WhatsApp Number",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Product List with prices",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Bill Generator that adds up the total",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "'Send Bill' button that opens WhatsApp with pre-filled message and bill link",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Mobile-friendly and clean UI",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Create a backend data model and API to store and retrieve a product catalog. Each product must have a name and a price. Support adding new products, listing all products, and deleting a product.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Create a backend data model and API to store and retrieve saved bills. Each bill must have: a unique ID, customer name, customer WhatsApp number, a list of line items (product name, price, quantity), total amount, and creation timestamp.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Customer database to store and manage customer records (name, WhatsApp number, history)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Extend the backend to include a persistent customer database. Each customer record must store: a unique ID (auto-generated), customer name, WhatsApp number, and a list of bill IDs associated with that customer. Provide the following API functions: addCustomer(name, whatsappNumber) → Customer, getCustomers() → [Customer], getCustomer(id) → ?Customer, deleteCustomer(id) → Bool, and getCustomerBills(customerId) → [Bill].",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "QuickBill",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
